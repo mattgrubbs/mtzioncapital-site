@@ -11,16 +11,15 @@ serves; server code, scripts, and config sit outside it on purpose.
 
 | File | Purpose |
 |------|---------|
-| `index.html` | Home — hero, who we are, what we do, seller process, values, contact CTA |
+| `index.html` | Home: the Government contracting content (in-line initiators, competencies, UEI/CAGE/NAICS/PSC, founder background, point of contact). Until 2026-12-10 this was the business-acquisition home page and this content was `gov.html`; see Restore points below |
 | `about.html` | About us — story, the name (Psalm 125:1), founder bio |
-| `portfolio.html` | Portfolio (menu tab): GG LLC, Psalm 23 Realty and Government Contracting, each with a short description (GG LLC and Psalm 23 show "Website coming soon"; Government Contracting links to gov.html) |
-| `gov.html` | Government contracting (linked from Portfolio and the home page band): capability statement content for program offices and primes (UEI, CAGE, NAICS, PSC) |
+| `portfolio.html` | Portfolio (menu tab): GG LLC, Psalm 23 Realty and Government Contracting, each with a short description (GG LLC and Psalm 23 show "Website coming soon"; Government Contracting links to the home page) |
 | `careers.html` | Careers — open roles (currently the confidential GM search) |
 | `contact.html` | Contact — email, phone (spam-protected), in-person |
 | `privacy.html` | Privacy notice (linked in every footer): what the site, the QR scan links, the upload portal and email collect, and for how long |
 | `404.html` | Not-found page |
 | `upload.html` / `upload.js` / `upload.css` | **Secure client document upload** (unlisted; see section below) |
-| `_redirects` | Redirects the old /government address to /gov (the address printed on the capability statement) |
+| `_redirects` | Sends /gov (the address printed on the capability statement) and the older /government address to the home page, with a 302 so the move can be undone |
 | `_headers` | Security headers (CSP, HSTS, noindex for the upload page) |
 | `site.css` | Shared stylesheet — pine + brass + cream palette |
 | `favicon.svg` | Browser-tab icon (mountain mark) |
@@ -69,6 +68,19 @@ npm run dev          # http://localhost:8787
 
 For a quick static-only look (upload page will not function): `cd public && python3 -m http.server 8000`.
 
+## Restore points
+
+Each big change to the live site has an annotated git tag on the commit that was live just before it:
+
+| Tag | What it holds |
+|-----|---------------|
+| `site-before-gov-2026-11-04` | The site before the Government contracting tab was added |
+| `site-before-home-gov-2026-12-10` | The business-acquisition home page, with the Government contracting content at `/gov` (`gov.html`) |
+
+To look at one without changing anything: `git switch --detach <tag>`, then `npm run dev`; `git switch main` comes back.
+
+To put one back live: `git restore --source=<tag> --staged --worktree public src wrangler.toml`, commit, and push to main.
+
 ---
 
 ## QR scan links on printed pieces (`/c`, `/cs`), added 2026-11-07
@@ -81,7 +93,7 @@ Each printed piece has its own short link in its QR code, so scans can be counte
 | https://www.mtzioncapital.com/cs | Capability statement |
 
 The Worker handles these paths (they are listed in `wrangler.toml` `run_worker_first`, upper and lower case, with and
-without a trailing slash), logs the scan, and answers with a 302 redirect to `/gov`. Nothing slows the visitor down; a
+without a trailing slash), logs the scan, and answers with a 302 redirect to the home page (`/`; it was `/gov` until 2026-12-10). Nothing slows the visitor down; a
 logging error never blocks the redirect. To add a link for a new printed piece, add it to `SCAN_LINKS` in
 `src/worker.js`, to `run_worker_first`, and to `SOURCES` in `scripts/scans.mjs`.
 

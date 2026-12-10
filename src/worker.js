@@ -58,9 +58,9 @@ const TYPES = {
 
 // ---------- QR scan links on printed pieces (Matthew 2026-11-07) ----------
 // Each printed piece carries its own short link. A scan is logged (no IP stored, no cookies) and the visitor is sent
-// straight on to /gov. The paths must also be listed in wrangler.toml [assets] run_worker_first.
+// straight on to the home page (the Government contracting content since 2026-12-10). The paths must also be listed in wrangler.toml [assets] run_worker_first.
 const SCAN_LINKS = { '/c': 'card', '/cs': 'capability-statement' };
-const SCAN_TARGET = '/gov';
+const SCAN_TARGET = '/';
 const SCAN_RETENTION_DAYS = 400;          // about 13 months; matches the privacy page
 // Every scan is stored and counted, repeats included (Matthew 2026-11-07: no dedupe).
 
@@ -510,7 +510,7 @@ function safeJson(text) { try { return JSON.parse(text); } catch { return null; 
 function errMsg(err) { return String((err && err.message) || err); }
 
 // ---------- QR scan logging ----------
-// Records one small entry per scan in KV, then redirects to /gov. What is kept: time, which printed piece, the
+// Records one small entry per scan in KV, then redirects to the home page. What is kept: time, which printed piece, the
 // approximate place and network owner Cloudflare derives from the connection (country, region, city, ASN and its
 // organization), a short device/browser summary, the browser language, the referring site if any, and a keyed hash
 // of the IP (to count repeat visitors). The IP itself is never stored. The whole entry rides in the KV key's metadata

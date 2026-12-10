@@ -1,3 +1,8 @@
-# Old address for the Government contracting page (live briefly on 2026-11-04)
-/government /gov 301
-/government.html /gov 301
+# Since 2026-12-10 the Government contracting content is the home page. /gov (the address on the capability
+# statement) and the older /government address go there. 302, not 301, so browsers don't remember the move for good:
+# the old layout can come back from tag site-before-home-gov-2026-12-10.
+/gov / 302
+/gov/ / 302
+/gov.html / 302
+/government / 302
+/government.html / 302
