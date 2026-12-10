@@ -11,15 +11,14 @@ serves; server code, scripts, and config sit outside it on purpose.
 
 | File | Purpose |
 |------|---------|
-| `index.html` | Home: the Government contracting content (in-line initiators, competencies, UEI/CAGE/NAICS/PSC, founder background, point of contact). Until 2026-12-10 this was the business-acquisition home page and this content was `gov.html`; see Restore points below |
-| `about.html` | About us — story, the name (Psalm 125:1), founder bio |
-| `portfolio.html` | Portfolio (menu tab): GG LLC, Psalm 23 Realty and Government Contracting, each with a short description (GG LLC and Psalm 23 show "Website coming soon"; Government Contracting links to the home page) |
-| `careers.html` | Careers — open roles (currently the confidential GM search) |
+| `index.html` | Home: the Government contracting content (in-line initiators, competencies, UEI/CAGE/NAICS/PSC, my background, point of contact), written in first person. Until 2026-12-10 this was the business-acquisition home page and this content was `gov.html`; see Restore points below |
+| `about.html` | About: the company and why I started it, the name (Psalm 125:1), my background. Rewritten 2026-12-10 for the defense work (the business-acquisition version is in the tags below) |
+| `careers.html` | Careers: no openings yet, and the first roles I expect to fill (energetics process lead, quality and test lead) |
 | `contact.html` | Contact — email, phone (spam-protected), in-person |
 | `privacy.html` | Privacy notice (linked in every footer): what the site, the QR scan links, the upload portal and email collect, and for how long |
 | `404.html` | Not-found page |
 | `upload.html` / `upload.js` / `upload.css` | **Secure client document upload** (unlisted; see section below) |
-| `_redirects` | Sends /gov (the address printed on the capability statement) and the older /government address to the home page, with a 302 so the move can be undone |
+| `_redirects` | Sends /gov (the address printed on the capability statement), the older /government address and the retired /portfolio page to the home page, with a 302 so the moves can be undone |
 | `_headers` | Security headers (CSP, HSTS, noindex for the upload page) |
 | `site.css` | Shared stylesheet — pine + brass + cream palette |
 | `favicon.svg` | Browser-tab icon (mountain mark) |
@@ -76,6 +75,7 @@ Each big change to the live site has an annotated git tag on the commit that was
 |-----|---------------|
 | `site-before-gov-2026-11-04` | The site before the Government contracting tab was added |
 | `site-before-home-gov-2026-12-10` | The business-acquisition home page, with the Government contracting content at `/gov` (`gov.html`) |
+| `site-before-about-rewrite-2026-12-10` | The Government contracting content on the home page, with the business-acquisition About, Portfolio (GG LLC, Psalm 23 Realty), Careers and Contact pages |
 
 To look at one without changing anything: `git switch --detach <tag>`, then `npm run dev`; `git switch main` comes back.
 

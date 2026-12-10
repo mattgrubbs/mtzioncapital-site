@@ -6,3 +6,6 @@
 /gov.html / 302
 /government / 302
 /government.html / 302
+# The Portfolio page was retired on 2026-12-10 (the site now covers only the defense work); it is in tag site-before-about-rewrite-2026-12-10.
+/portfolio / 302
+/portfolio.html / 302
