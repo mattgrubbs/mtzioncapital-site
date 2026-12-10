@@ -11,9 +11,9 @@ serves; server code, scripts, and config sit outside it on purpose.
 
 | File | Purpose |
 |------|---------|
-| `index.html` | Home: the Government contracting content (in-line initiators, competencies, UEI/CAGE/NAICS/PSC, my background, point of contact), written in first person. Until 2026-12-10 this was the business-acquisition home page and this content was `gov.html`; see Restore points below |
-| `about.html` | About: the company and why I started it, the name (Psalm 125:1), my background. Rewritten 2026-12-10 for the defense work (the business-acquisition version is in the tags below) |
-| `careers.html` | Careers: no openings yet, and the first roles I expect to fill (energetics process lead, quality and test lead) |
+| `index.html` | Home: the Government contracting content (in-line initiators, competencies, UEI/CAGE/NAICS/PSC, founder's background, point of contact). The site speaks as "we" and does not state the head count (Matthew, 2026-12-10). Until 2026-12-10 this was the business-acquisition home page and this content was `gov.html`; see Restore points below |
+| `about.html` | About: the company and why we do this, the name (Psalm 125:1), our founder. Rewritten 2026-12-10 for the defense work (the business-acquisition version is in the tags below) |
+| `careers.html` | Careers: no openings yet, and the roles we expect to fill next (energetics process lead, quality and test lead) |
 | `contact.html` | Contact — email, phone (spam-protected), in-person |
 | `privacy.html` | Privacy notice (linked in every footer): what the site, the QR scan links, the upload portal and email collect, and for how long |
 | `404.html` | Not-found page |
